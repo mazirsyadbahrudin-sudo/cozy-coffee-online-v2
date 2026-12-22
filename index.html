@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cozy Coffee — Sistem Kasir & Manajemen Coffee Shop</title>
+  <meta name="description" content="Cozy Coffee adalah aplikasi kasir (POS) dan manajemen coffee shop modern terintegrasi." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Splash Loader -->
+  <div id="app-loader" class="app-loader">
+    <div class="loader-card">
+      <div class="loader-cup">
+        <svg viewBox="0 0 64 64" width="52" height="52" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 24h34v16a16 16 0 0 1-16 16h-2a16 16 0 0 1-16-16V24z"/>
+          <path d="M46 28h4a7 7 0 0 1 0 14h-4"/>
+          <path d="M21 15c0-3 2-4 2-7"/>
+          <path d="M29 16c0-3 2-4 2-7"/>
+          <path d="M37 15c0-3 2-4 2-7"/>
+        </svg>
+      </div>
+      <h2>COZY COFFEE</h2>
+      <p>Menyiapkan database & ruang kerja Anda...</p>
+      <div class="loader-bar"><span></span></div>
+    </div>
+  </div>
+
+  <!-- Login View -->
+  <div id="login-view" class="login-screen hidden"></div>
+
+  <!-- Main Authenticated App Shell -->
+  <div id="app-shell" class="app-shell hidden">
+    <!-- Mobile Backdrop -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <!-- Left Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo" id="brand-logo-icon"></div>
+        <div class="brand-text">
+          <span class="brand-name">COZY COFFEE</span>
+          <span class="brand-sub">POS & Manajemen</span>
+        </div>
+        <button id="sidebar-close-btn" class="icon-btn sidebar-close-btn" type="button" aria-label="Tutup menu"></button>
+      </div>
+
+      <nav id="sidebar-nav" class="sidebar-nav"></nav>
+
+      <div class="sidebar-footer">
+        <div class="user-mini">
+          <div id="sidebar-user-avatar" class="user-avatar">A</div>
+          <div class="user-meta">
+            <div id="sidebar-user-name" class="user-name">Admin</div>
+            <div id="sidebar-user-role" class="user-role">Administrator</div>
+          </div>
+        </div>
+        <button id="logout-btn" class="btn-logout" type="button" title="Keluar dari aplikasi"></button>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="menu-toggle-btn" class="icon-btn mobile-only" type="button" aria-label="Buka menu"></button>
+          <div>
+            <h1 id="page-title" class="page-title">Dashboard</h1>
+            <p id="page-subtitle" class="page-subtitle">Ringkasan operasional Cozy Coffee</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="topbar-date" id="topbar-date"></div>
+          <button id="stock-alert-btn" class="topbar-alert-btn hidden" type="button" title="Notifikasi stok hampir habis">
+            <span id="stock-alert-icon"></span>
+            <span id="stock-alert-count" class="alert-badge">0</span>
+          </button>
+          <button id="quick-pos-btn" class="btn btn-primary btn-sm desktop-only" type="button"></button>
+        </div>
+      </header>
+
+      <main id="page-content" class="page-content"></main>
+    </div>
+  </div>
+
+  <!-- Modal Root -->
+  <div id="modal-root" class="modal-root hidden" role="dialog" aria-modal="true"></div>
+
+  <!-- Confirm Modal Root -->
+  <div id="confirm-root" class="modal-root hidden" role="alertdialog" aria-modal="true"></div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Dedicated Print Area -->
+  <div id="print-area" class="print-area"></div>
+
+  <!-- App Scripts (classic order so file:// and http:// both work seamlessly) -->
+  <script src="js/utils.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/seed.js"></script>
+  <script src="js/excel-zip.js"></script>
+  <script src="js/excel-io.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/views-core.js"></script>
+  <script src="js/views-finance.js"></script>
+  <script src="js/views-ops.js"></script>
+  <script src="js/views-excel.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
